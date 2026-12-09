@@ -4,7 +4,7 @@
 # that needs x86-64-v2, which the current server does not support.
 
 # build JAR using maven
-FROM maven:3-eclipse-temurin-21 AS maven
+FROM maven:3-eclipse-temurin-25 AS maven
 WORKDIR /build/
 
 COPY pom.xml .
@@ -14,9 +14,9 @@ COPY src src
 RUN mvn clean package
 
 # install everyting
-FROM eclipse-temurin:21 AS builder
-ARG version="26.6.1"
-ARG archive_checksum="670c9f16f6a050708cb25e47b4b984717d739b2f"
+FROM eclipse-temurin:25 AS builder
+ARG version="26.8.2"
+ARG archive_checksum="7918de2786c7db466152128bea350becbd40a58f"
 
 WORKDIR /build/
 
@@ -28,7 +28,7 @@ RUN tar -xvzf keycloak.tar.gz
 RUN mv keycloak-${version} keycloak
 
 # install provider and run
-FROM eclipse-temurin:21
+FROM eclipse-temurin:25
 WORKDIR /opt/keycloak
 
 COPY fksdb-theme /opt/keycloak/themes/fksdb-theme

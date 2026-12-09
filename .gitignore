@@ -1,4 +1,4 @@
 target
 docker/config
-docker/postgres
+docker/postgres*
 conf/quarkus.properties
