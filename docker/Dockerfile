@@ -15,8 +15,8 @@ RUN mvn clean package
 
 # install everyting
 FROM eclipse-temurin:25 AS builder
-ARG version="26.8.2"
-ARG archive_checksum="7918de2786c7db466152128bea350becbd40a58f"
+ARG version="26.8.3"
+ARG archive_checksum="00a56ebe059cfc5dd829131b717f43ab3f867c2e"
 
 WORKDIR /build/
 
